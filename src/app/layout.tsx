@@ -43,10 +43,10 @@ export const metadata: Metadata = {
     siteName: "Onitama",
     images: [
       {
-        url: "/symbol/temple-arch.svg",
-        width: 24,
-        height: 24,
-        alt: "Onitama - Temple Arch Symbol",
+        url: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "Frankie Onitama",
       },
     ],
     locale: "en_US",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "Onitama - 意志與策略的對弈 | Will and Strategy in Battle",
     description:
       "Play Onitama online - a two-player abstract strategy game on a 5×5 board. Master the art of movement cards.",
-    images: ["/symbol/temple-arch.svg"],
+    images: ["/icon-512.png"],
     creator: "@onitama_game",
   },
   robots: {
@@ -86,10 +86,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="icon" href="/symbol/temple-arch.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/symbol/temple-arch.svg" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#78716c" />
+        <meta name="theme-color" content="#DC2626" />
         <meta name="color-scheme" content="light" />
         <meta
           name="viewport"

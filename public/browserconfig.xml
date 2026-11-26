@@ -2,8 +2,8 @@
 <browserconfig>
     <msapplication>
         <tile>
-            <square150x150logo src="/temple-arch.svg"/>
-            <TileColor>#78716c</TileColor>
+            <square150x150logo src="/icon-192.png"/>
+            <TileColor>#DC2626</TileColor>
         </tile>
     </msapplication>
 </browserconfig> 

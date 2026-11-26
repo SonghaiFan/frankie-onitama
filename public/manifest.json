@@ -1,47 +1,45 @@
 {
-  "name": "Onitama - 意志與策略的對弈",
+  "name": "Frankie Onitama",
   "short_name": "Onitama",
   "description": "A two-player abstract strategy game on a 5×5 board",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fafaf9",
-  "theme_color": "#78716c",
+  "theme_color": "#DC2626",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en",
-  "categories": ["games", "strategy", "board games"],
+  "categories": [
+    "games",
+    "strategy",
+    "board games"
+  ],
   "icons": [
     {
-      "src": "/symbol/temple-arch.svg",
-      "sizes": "24x24",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/symbol/temple-arch.svg",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/symbol/temple-arch.svg",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "screenshots": [
     {
-      "src": "/symbol/temple-arch.svg",
-      "sizes": "24x24",
-      "type": "image/svg+xml",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "form_factor": "wide",
       "label": "Onitama Temple Arch Symbol"
     },
     {
-      "src": "/symbol/temple-arch.svg",
-      "sizes": "24x24",
-      "type": "image/svg+xml",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "form_factor": "narrow",
       "label": "Onitama Temple Arch Symbol"
     }

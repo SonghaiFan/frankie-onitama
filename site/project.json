@@ -3,7 +3,7 @@
   "branch": "main",
   "pages_url": "https://songhaifan.github.io/frankie-onitama/",
   "kind": "online",
-  "app_url": "https://onitama-game-songhaifans-projects.vercel.app",
+  "app_url": "https://onitama-game.vercel.app",
   "vercel_project": "onitama-game",
   "accent": "#292524",
   "tint": "#faf8f2",
