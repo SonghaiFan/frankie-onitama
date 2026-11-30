@@ -2,17 +2,19 @@
 
 <p align="center"><b>A five-by-five board, a handful of movement cards, and one move to think through.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-onitama/">Introduction</a> · <a href="https://onitama-game.vercel.app">Open app</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">一块五乘五的棋盘，几张移动卡，以及值得想清楚的下一步。</p>
+
+<p align="center"><a href="https://songhaifan.github.io/frankie-onitama/">Introduction / 项目介绍</a> · <a href="https://onitama-game.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Onitama — actual application interface"></p>
 
-## What it does
+## What it does / 可以做什么
 
-- Move pieces using the current movement cards and exchange the card you play.
-- Choose card packs, including variants with Wind Spirit mechanics.
-- Use the board with pointer or touch controls, with optional audio.
+- Move pieces using the current movement cards and exchange the card you play.<br>按当前移动卡走棋，并交换刚使用的卡牌。
+- Choose card packs, including variants with Wind Spirit mechanics.<br>选择卡包，包括带有风灵机制的变体。
+- Use the board with pointer or touch controls, with optional audio.<br>使用鼠标或触控操作棋盘，可选开启音效。
 
-## Run locally
+## Run locally / 本地运行
 
 ```sh
 npm ci
@@ -21,11 +23,15 @@ npm run dev
 
 Open the local URL printed by Next.js.
 
-## Before you start
+打开 Next.js 输出的本地地址。
+
+## Before you start / 开始之前
 
 The selected card pack determines the available movement rules. See the [architecture notes](ARCHITECTURE.md) for game state, card exchange and variant mechanics.
 
-## For developers
+所选卡包决定可用的移动规则。游戏状态、卡牌交换与变体机制见[架构说明](ARCHITECTURE.md)。
+
+## For developers / 开发说明
 
 ```sh
 npm run build
@@ -33,7 +39,9 @@ npm run build
 
 Check move legality, card exchange, winning conditions and touch input in local play.
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+在本地对局中检查走棋合法性、卡牌交换、胜利条件与触控输入。
+
+[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
 
 ---
 
