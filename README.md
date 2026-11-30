@@ -4,44 +4,59 @@
 
 <p align="center">一块五乘五的棋盘，几张移动卡，以及值得想清楚的下一步。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-onitama/">Introduction / 项目介绍</a> · <a href="https://onitama-game.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-onitama/">Introduction / 项目介绍</a> · <a href="https://onitama-game.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Onitama — actual application interface"></p>
 
-## What it does / 可以做什么
+## Quick Start / 本地运行
 
-- Move pieces using the current movement cards and exchange the card you play.<br>按当前移动卡走棋，并交换刚使用的卡牌。
-- Choose card packs, including variants with Wind Spirit mechanics.<br>选择卡包，包括带有风灵机制的变体。
-- Use the board with pointer or touch controls, with optional audio.<br>使用鼠标或触控操作棋盘，可选开启音效。
+Requires Node.js 20+ and npm. No environment variables or external API keys are required—card packs and local search AI are bundled with the app.
 
-## Run locally / 本地运行
+需要 Node.js 20+ 与 npm。无需环境变量或外部 API 密钥，所有卡包数据与本地搜索 AI 均随应用内置。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-onitama.git
+cd frankie-onitama
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Next.js.
+## Architecture & Structure / 技术栈与目录结构
 
-打开 Next.js 输出的本地地址。
+Built with **Next.js 15** (App Router + Turbopack), **React 19**, **TypeScript**, **Tailwind CSS 4**, **Zustand**, **Motion**, **Howler**, and **@use-gesture/react**.
 
-## Before you start / 开始之前
+基于 **Next.js 15**（App Router + Turbopack）、**React 19**、**TypeScript**、**Tailwind CSS 4**、**Zustand**、**Motion**、**Howler** 与 **@use-gesture/react** 构建。
 
-The selected card pack determines the available movement rules. See the [architecture notes](ARCHITECTURE.md) for game state, card exchange and variant mechanics.
+- `src/app/` — Next.js App Router layout and main game entry<br>Next.js App Router 布局与对局入口页面
+- `src/components/` — 5×5 board, movement card views, pack selector, and AI settings UI<br>5×5 棋盘、移动卡展示、卡包选择与 AI 设置组件
+- `src/utils/` & `src/hooks/` — Move legality, card exchange, Wind Spirit / Mimicry variants, and local search AI (Monte Carlo / Alpha-Beta)<br>走棋合法性校验、换牌逻辑、风灵/摹形变体与本地搜索 AI
+- `public/pack/` — Bundled JSON movement card packs (`normal`, `senseis`, `promo`, `special`, `windway`, `dual`)<br>内置 JSON 移动卡包数据
+- `ARCHITECTURE.md` & `docs/` — Game state, card exchange, and variant [architecture notes](ARCHITECTURE.md) plus [project guide](docs/guide.md)<br>游戏状态与变体[架构说明](ARCHITECTURE.md)及[项目指南](docs/guide.md)
 
-所选卡包决定可用的移动规则。游戏状态、卡牌交换与变体机制见[架构说明](ARCHITECTURE.md)。
+## Development & Testing / 开发与测试
 
-## For developers / 开发说明
+| Command / 命令 | Description / 说明 |
+| --- | --- |
+| `npm run dev` | Start Next.js dev server with Turbopack / 启动 Next.js Turbopack 开发服务器 |
+| `npm run lint` | Run ESLint (`next lint`) / 运行代码规范检查 |
+| `npm run build` | Build production bundle (`next build`) / 构建生产版本 |
+| `npm start` | Start built production server / 启动生产服务 |
 
-```sh
-npm run build
-```
+When modifying game rules or UI, manually verify move legality, card exchange, win conditions, and pointer/touch controls in local play.
 
-Check move legality, card exchange, winning conditions and touch input in local play.
+修改规则或交互后，请在本地对局中验证走棋合法性、卡牌交换、胜负判定与触控操作。
 
-在本地对局中检查走棋合法性、卡牌交换、胜利条件与触控输入。
+## Contributing / 参与贡献
 
-[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
+1. Fork the repo and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建功能或修复分支。
+2. Run `npm run lint` and `npm run build`, and verify affected rules or card packs locally.<br>运行 `npm run lint` 与 `npm run build`，并在本地验证相关规则或卡包。
+3. Open a Pull Request describing your changes and verification steps.<br>提交 Pull Request，说明改动内容与验证步骤。
+
+## License / 许可证
+
+No open-source license file is currently included in this repository. Please open an issue or contact the author before redistributing code or assets.
+
+本仓库暂未包含独立的开源许可证文件；如需在外部项目中使用或再分发代码与素材，请先通过 Issue 或联系作者确认授权。
 
 ---
 
