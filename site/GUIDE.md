@@ -1,52 +1,35 @@
-# Onitama introduction maintenance / 介绍页维护
+# Onitama editorial introduction maintenance
 
-The EN introduction is https://songhaifan.github.io/frankie-onitama/; Chinese is `zh/`. The playable app is https://onitama-game-songhaifans-projects.vercel.app. The page builds independently of Next.js and never reads environment files.
+English: https://songhaifan.github.io/frankie-onitama/ · Chinese: `zh/`.
+The App action uses `site/project.json` (`https://onitama-game.vercel.app`). The introduction builds independently of Next.js and never needs environment files, model calls or database access.
 
-英文默认，中文位于 `zh/`；介绍页独立构建，不需要构建应用或读取环境变量。
+## Editorial contract
 
-## Content and owning code / 文案与对应代码
+Read `site/RESEARCH.md` and `site/DESIGN.md` before editing. The page explains the game’s design, authorship and implementation; the deployed App handles play. Keep exactly one genuine App screenshot at the opening, with a direct App CTA. Below it use sourced prose and, only if useful, sparse static conceptual diagrams. Do not restore board/card controls, galleries, GIF walkthroughs, screenshot tabs or generic feature cards.
 
-| What changed / 变化 | Update / 更新 |
+`site/landing.py` owns both languages and the semantic structure; `site/landing.css` owns editorial composition. `site/build.py` remains the build entry point and preserves the brand metadata/family navigation. Final HTML does not load legacy `cards.js` or old demonstration markup, even though the compatible earlier build stage still emits their assets. Keep both languages, canonical/hreflang, Open Graph, favicon and the useful anchors `#rules`, `#use`, `#screens`, `#start`.
+
+## Claim owners
+
+| Topic | Read before editing |
 | --- | --- |
-| Movement, exchange, captures, temples / 走棋、换牌与胜负 | Read `src/utils/gameManager.ts`; update both languages in `site/content.json`. |
-| Pack names, counts, patterns / 卡包与走法 | `public/pack/onitama_cards_*.json` feeds counts and the diagram at build time. Update `content.json` if special rules change. |
-| Wind deal or two-stage move / 风灵发牌与双阶段走棋 | Read `src/utils/dataLoader.ts`, `gameManager.ts`; the current app requires at least three wind cards. Do not replace this with a different tabletop setup description. |
-| AI or restrictions / AI 与限制 | Read `src/utils/ai/aiFactory.ts`, `aiRestrictions.ts`, `gameController.ts`, `ai/winProbability.ts`; keep local-search and heuristic wording accurate. |
-| Layout/controls / 布局与控件 | Read `GameHeader.tsx`, `GameBoard.tsx`, `MoveCards.tsx`, `MoveGrid.tsx`, `OnitamaLanding.tsx`; refresh screenshots below. |
-| Palette/type/logo / 视觉风格 | `src/app/globals.css`, `public/Onitama_Logo.svg.png`; adapt `site/style.css`. The page intentionally keeps the app’s light scroll-paper theme. |
+| Designer, publisher, thematic context, basic rules | [Arcane Wonders](https://www.arcanewonders.com/product/onitama/), [official rulebook](https://www.arcanewonders.com/wp-content/uploads/2021/05/Onitama-Rulebook.pdf). Credit Shimpei Sato. Never frame the theme as proof of ancient origin or imply official endorsement. |
+| Moves, orientation, exchange, capture and temple | `src/utils/gameManager.ts`, `src/types/game.ts`. |
+| Deal and wind behavior | `src/utils/dataLoader.ts`, `gameManager.ts`. The App guarantees at least three wind cards; do not claim physical-rule equivalence. |
+| Local AI and restrictions | `src/utils/aiService.ts`, `ai/aiFactory.ts`, `ai/algorithms/baseAI.ts`, `aiRestrictions.ts`. |
+| Advantage percentage | `src/utils/ai/winProbability.ts`. Describe heuristic mapping, never calibrated odds. |
 
-`site/cards.js` is a small, clearly labelled diagram adapted from `MoveGrid.tsx` and player-oriented coordinate logic. It reads real Ox/Crab/Tiger data, rotates for Blue, and stores nothing. It is not a full embedded game. If these cards are removed, update the selected IDs in `site/build.py`; a missing record fails the build rather than inventing data.
+## Image provenance
 
-移动示意使用真实标准包数据，切换红蓝视角；不保存数据，也不冒充完整游戏。卡牌删除时，需要同步更新构建器里的示例 ID。
+The sole narrative App image is `site/assets/board-current.png`, copied to `media/board.png`. Existing metadata in `site/project.json` dates it to 2026-11-06, revision `084853d692473a67c60e9cafe8a9975d685555aa`; this redesign did not recapture it. `ASSET-INVENTORY.md` retains historical provenance of other assets, which are not displayed in the editorial page. Approved `public/frankie-onitama-lockup.svg` and signature are reused unchanged.
 
-## Exact assets / 替换哪些素材
+To replace the image, capture an actual settled Standard Pack game with all five cards visible and no private content. Update provenance, both alt/caption strings and responsive crop. Do not synthesize gameplay or mislabel an old capture as current deployment verification.
 
-| Asset | Capture / 采集方式 |
-| --- | --- |
-| `site/assets/board-current.png` | Standard only → Begin → settled starting board. / 只选标准包，开始后等待棋盘稳定。 |
-| `site/assets/move-current.png` | Select a current-player piece and card; capture the legal destination highlight before moving. / 选中当前玩家棋子与卡牌，采集高亮合法目标格。 |
-| `site/assets/packs-current.png` | Landing page with all pack buttons loaded, EN or Chinese intentionally chosen. / 首页卡包按钮全部加载后采集。 |
-| `site/assets/wind-current.png` | Select Wind + Standard, Begin; capture neutral spirit and separate patterns after animation settles. / 风灵与标准包混合，开始后采集风灵与双图案。 |
-| `docs/readme/banner.png` | Approved banner reused for Open Graph; regenerate through `docs/readme/build.py` only if banner source UI/icon changes. / 分享图继续复用已确认 banner。 |
-| `public/Onitama_Logo.svg.png`, `docs/readme/assets/frankie.svg` | Real project logo and approved signature, copied unchanged. / 真实标志与系列签名，直接复用。 |
-
-Use real UI with no private content. Capture around 1468×1247 or update dimensions in `build.py`. Wait for fonts/images and movement transitions before screenshotting. The hero applies a CSS crop of the original screenshot; inspect the crop on phones. Update `project.json` capture revision/date and both captions in `content.json`. The original wide images remain available in the gallery. If adding a GIF, record a real interaction, provide an informative resting frame, and offer playback through an explicit control.
-
-使用真实稳定界面；采集后同步素材版本、双语图注与尺寸，检查手机裁切。GIF 必须来自真实操作，并提供明确播放入口。
-
-## Preview and publish / 预览与发布
+## Build and review
 
 ```sh
 python3 site/build.py --out _site
-python3 -m http.server 8080 --directory _site --bind 127.0.0.1
+python3 -m http.server 8360 --directory _site --bind 127.0.0.1
 ```
 
-Check `/` and `/zh/` on desktop and 390px phones: readable screenshots, no broken images, no overflow, all three sample cards and both perspectives. Intro controls must not modify a real game. Check `#use` and `#start`, source links and the app link. No app rebuild or model request is needed.
-
-Push reviewed `site/` changes to `main`; `.github/workflows/pages.yml` publishes only `_site/`. It also watches real pack JSON, logo and banner inputs. Keep app behavior, dependencies, env files and unrelated changes out of the documentation commit.
-
-检查两种语言、桌面与手机、三张示例卡和红蓝视角；只提交介绍页相关改动。工作流会监听示例数据、标志与 banner 更新。
-
-## Rules and attribution / 规则与出处
-
-Basic movement, exchange and two win conditions are grounded in the [Arcane Wonders Onitama page](https://www.arcanewonders.com/eu/product/onitama/). The [publisher’s Way of the Wind rulebook](https://www.arcanewonders.com/eu/wp-content/uploads/sites/6/2024/06/Onitama_Way_of_the_Wind.pdf) is linked for the physical expansion. Explain this app’s variant behavior from its owning code; do not imply every pack implements every publisher rule exactly. See `site/AUDIT.md` for inspected flows and code evidence.
+Inspect EN and `zh/` at 1440, 390 and 320 pixels. Check no horizontal overflow, one main image, no broken images, valid App/source links, keyboard skip/focus, useful old anchors, fixed paper identity under dark preference and reduced-motion behavior. The stylesheet is content-hashed to prevent stale caches. No App build, live match or model request is required. Publishing remains a separate root-coordinated action; this task does not commit, push or deploy.

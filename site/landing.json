@@ -1,0 +1,40 @@
+{
+  "name": "Frankie Onitama",
+  "variant": "board",
+  "colors": [
+    "#faf8f2",
+    "#24221e",
+    "#625c51",
+    "#c3302f",
+    "#e5ddce"
+  ],
+  "hero": "media/board-current.png",
+  "sourcehero": "site/assets/board-current.png",
+  "action": "https://onitama-game.vercel.app",
+  "demo": "diagram",
+  "shots": [
+    "move-current.png",
+    "wind-current.png",
+    "packs-current.png"
+  ],
+  "en": [
+    "Small board. Deep decisions.",
+    "Read the movement cards, exchange a card each turn, and find your way across a five-by-five board.",
+    "Play Onitama",
+    "A move you can see.",
+    "Choose a piece and a card. Legal destinations appear on the actual board, so each turn starts with a clear choice.",
+    "Change the cards. Change the game.",
+    "Explore the available packs, then compare the neutral Wind spirit with a standard game.",
+    "Learn a card before you play."
+  ],
+  "zh": [
+    "小棋盘，深思考。",
+    "读懂走法卡，每回合交换一张，在五乘五的棋盘上寻找胜机。",
+    "开始对弈",
+    "每一步，都看得见。",
+    "选择棋子和走法卡，真实棋盘会高亮合法落点，让每个选择清晰可见。",
+    "换一组卡，换一种局面。",
+    "探索不同卡包，对照风灵与标准对局中的棋盘变化。",
+    "先读懂一张走法卡。"
+  ]
+}
