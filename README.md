@@ -4,7 +4,7 @@
 
 <p align="center">一块五乘五的棋盘，几张移动卡，以及值得想清楚的下一步。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-onitama/">Introduction / 项目介绍</a> · <a href="https://onitama-game.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
+<p align="center"><a href="https://onitama-game.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Onitama — actual application interface"></p>
 
@@ -20,6 +20,14 @@ cd frankie-onitama
 npm ci
 npm run dev
 ```
+
+## The five-card game / 五张牌的对局
+
+Shimpei Sato’s game gives each player two movement cards and leaves one between them. Play a card, then exchange it for the shared card. A move that helps you now can reach your opponent on their next turn. Win by capturing their master or moving yours onto their starting temple.
+
+每人持两张移动牌，中间留一张。用过的牌放回中间，对手下一回合就可能拿走它。取胜有两条路：吃掉对方的主将，或让自己的主将走进对方起始的神殿。
+
+[Publisher’s rules / 出版方规则](https://www.arcanewonders.com/product/onitama/) · [Game state and search / 局面与搜索](ARCHITECTURE.md)
 
 ## Architecture & Structure / 技术栈与目录结构
 
