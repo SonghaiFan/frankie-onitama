@@ -104,7 +104,7 @@ export default function RootLayout({
         <meta name="msapplication-config" content="/browserconfig.xml" />
       </head>
       <body suppressHydrationWarning={true}>
-        <SoundProvider>{children}</SoundProvider><footer style={{ textAlign: "center", padding: 10, color: "#78716c" }}><a href="https://github.com/SonghaiFan" style={{ fontSize: 13, letterSpacing: "normal", textTransform: "none", whiteSpace: "nowrap", padding: "4px", color: "inherit" }}>songhai fan/范松海</a></footer>
+        <SoundProvider>{children}</SoundProvider>
       </body>
     </html>
   );
