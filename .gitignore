@@ -45,4 +45,3 @@ next-env.d.ts
 *.rs
 
 # Standalone introduction build
-/_site/

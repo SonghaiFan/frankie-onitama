@@ -4,7 +4,7 @@
 
 <p align="center">一块五乘五的棋盘，几张移动卡，以及值得想清楚的下一步。</p>
 
-<p align="center"><a href="https://onitama-game.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
+<p align="center"><a href="https://onitama.songhai.site">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Onitama — actual application interface"></p>
 
@@ -23,9 +23,20 @@ npm run dev
 
 ## The five-card game / 五张牌的对局
 
-Shimpei Sato’s game gives each player two movement cards and leaves one between them. Play a card, then exchange it for the shared card. A move that helps you now can reach your opponent on their next turn. Win by capturing their master or moving yours onto their starting temple.
+Shimpei Sato’s minimalist martial-arts board game gives each player one master, four students, and two movement cards on a `5 × 5` board, with a fifth card waiting between them:
 
-每人持两张移动牌，中间留一张。用过的牌放回中间，对手下一回合就可能拿走它。取胜有两条路：吃掉对方的主将，或让自己的主将走进对方起始的神殿。
+极简武道棋盘对弈——双方各执一名主将、四名学徒与两张移动卡，中间留一张等待卡：
+
+- **Card exchange / 招式易手**：Select a piece and one of your two cards to highlight legal destinations; after every turn, your used card swaps with the waiting card so your opponent inherits it next. / 任选棋子与手牌查看可走落点，用过的牌会与等待卡互换，对手下一回合便可能接过它。
+- **Two paths to victory / 两种胜法**：Capture the opposing master (**Way of the Stone**) or march your master onto their starting temple (**Way of the Stream**). / 吃掉对方主将（石之道），或让己方主将踏入对方起始神殿（水之道）。
+- **Six packs & variants / 六个卡包与变体**：Mix classic and expansion packs before each deal, including **Wind Spirit** (a neutral spirit that can swap with any student) and **Mimicry** (separate movement patterns for masters and students on the same card). Play pass-and-play or against the built-in local search AI. / 开局前自由组合 6 个经典与扩展卡包，支持**风灵**与**摹形**双招变体，可同屏双人或挑战多档本地搜索 AI。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/assets/move-current.png" alt="5x5 Onitama board with selected piece, highlighted legal move, and five dealt cards / 对局棋盘、高亮落点与五张移动卡"></td>
+    <td width="50%"><img src="docs/readme/assets/packs-current.png" alt="Card pack selector including Way of the Wind and Way of the Mimicry / 卡包选择与扩展模式"></td>
+  </tr>
+</table>
 
 [Publisher’s rules / 出版方规则](https://www.arcanewonders.com/product/onitama/) · [Game state and search / 局面与搜索](ARCHITECTURE.md)
 
