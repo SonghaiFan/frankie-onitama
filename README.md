@@ -4,9 +4,30 @@
 
 <p align="center">一块五乘五的棋盘，几张移动卡，以及值得想清楚的下一步。</p>
 
-<p align="center"><a href="https://onitama.songhai.site">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
+<p align="center"><a href="https://onitama.songhai.site">Open app / 打开应用</a> · <a href="ARCHITECTURE.md">Architecture / 规则架构</a> · <a href="https://github.com/SonghaiFan/frankie-onitama/issues">Issues</a></p>
 
-<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Onitama — actual application interface"></p>
+<p align="center"><img src="docs/readme/assets/demo.gif" width="760" alt="Frankie Onitama — live board movement and card exchange demo"></p>
+
+## The five-card game / 五张牌的对局
+
+Shimpei Sato’s minimalist martial-arts board game gives each player one master, four students, and two movement cards on a `5 × 5` board, with a fifth card waiting between them:
+
+极简武道棋盘对弈——双方各执一名主将、四名学徒与两张移动卡，中间留一张等待卡：
+
+- **Card exchange / 招式易手**：Select a piece and one of your two cards to highlight legal destinations; after every turn, your used card swaps with the waiting card so your opponent inherits it next. / 任选棋子与手牌查看可走落点，用过的牌会与等待卡互换，对手下一回合便可能接过它。
+- **Two paths to victory / 两种胜法**：Capture the opposing master (**Way of the Stone**) or march your master onto their starting temple (**Way of the Stream**). / 吃掉对方主将（石之道），或让己方主将踏入对方起始神殿（水之道）。
+- **Six packs & variants / 六个卡包与变体**：Mix classic and expansion packs before each deal, including **Wind Spirit** (a neutral spirit that can swap with any student) and **Mimicry** (separate movement patterns for masters and students on the same card). Play pass-and-play or against the built-in local search AI. / 开局前自由组合 6 个经典与扩展卡包，支持**风灵**与**摹形**双招变体，可同屏双人或挑战多档本地搜索 AI。
+
+### Screenshots / 界面截图
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/assets/move-current.png" alt="5x5 Onitama board with selected piece, highlighted legal move, and five dealt cards"><br>Board & moves / 对局棋盘与高亮落点</td>
+    <td width="50%"><img src="docs/readme/assets/packs-current.png" alt="Card pack selector including Way of the Wind and Way of the Mimicry"><br>Card packs / 六大卡包与扩展模式</td>
+  </tr>
+</table>
+
+[Publisher’s rules / 出版方规则](https://www.arcanewonders.com/product/onitama/) · [Game state and search / 局面与搜索](ARCHITECTURE.md)
 
 ## Quick Start / 本地运行
 
@@ -21,25 +42,6 @@ npm ci
 npm run dev
 ```
 
-## The five-card game / 五张牌的对局
-
-Shimpei Sato’s minimalist martial-arts board game gives each player one master, four students, and two movement cards on a `5 × 5` board, with a fifth card waiting between them:
-
-极简武道棋盘对弈——双方各执一名主将、四名学徒与两张移动卡，中间留一张等待卡：
-
-- **Card exchange / 招式易手**：Select a piece and one of your two cards to highlight legal destinations; after every turn, your used card swaps with the waiting card so your opponent inherits it next. / 任选棋子与手牌查看可走落点，用过的牌会与等待卡互换，对手下一回合便可能接过它。
-- **Two paths to victory / 两种胜法**：Capture the opposing master (**Way of the Stone**) or march your master onto their starting temple (**Way of the Stream**). / 吃掉对方主将（石之道），或让己方主将踏入对方起始神殿（水之道）。
-- **Six packs & variants / 六个卡包与变体**：Mix classic and expansion packs before each deal, including **Wind Spirit** (a neutral spirit that can swap with any student) and **Mimicry** (separate movement patterns for masters and students on the same card). Play pass-and-play or against the built-in local search AI. / 开局前自由组合 6 个经典与扩展卡包，支持**风灵**与**摹形**双招变体，可同屏双人或挑战多档本地搜索 AI。
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/assets/move-current.png" alt="5x5 Onitama board with selected piece, highlighted legal move, and five dealt cards / 对局棋盘、高亮落点与五张移动卡"></td>
-    <td width="50%"><img src="docs/readme/assets/packs-current.png" alt="Card pack selector including Way of the Wind and Way of the Mimicry / 卡包选择与扩展模式"></td>
-  </tr>
-</table>
-
-[Publisher’s rules / 出版方规则](https://www.arcanewonders.com/product/onitama/) · [Game state and search / 局面与搜索](ARCHITECTURE.md)
-
 ## Architecture & Structure / 技术栈与目录结构
 
 Built with **Next.js 15** (App Router + Turbopack), **React 19**, **TypeScript**, **Tailwind CSS 4**, **Zustand**, **Motion**, **Howler**, and **@use-gesture/react**.
@@ -50,7 +52,7 @@ Built with **Next.js 15** (App Router + Turbopack), **React 19**, **TypeScript**
 - `src/components/` — 5×5 board, movement card views, pack selector, and AI settings UI<br>5×5 棋盘、移动卡展示、卡包选择与 AI 设置组件
 - `src/utils/` & `src/hooks/` — Move legality, card exchange, Wind Spirit / Mimicry variants, and local search AI (Monte Carlo / Alpha-Beta)<br>走棋合法性校验、换牌逻辑、风灵/摹形变体与本地搜索 AI
 - `public/pack/` — Bundled JSON movement card packs (`normal`, `senseis`, `promo`, `special`, `windway`, `dual`)<br>内置 JSON 移动卡包数据
-- `ARCHITECTURE.md` & `docs/` — Game state, card exchange, and variant [architecture notes](ARCHITECTURE.md) plus [project guide](docs/guide.md)<br>游戏状态与变体[架构说明](ARCHITECTURE.md)及[项目指南](docs/guide.md)
+- `ARCHITECTURE.md` & `docs/` — Game state, card exchange, and variant [architecture notes](ARCHITECTURE.md), branding notes, and README assets<br>游戏状态与变体[架构说明](ARCHITECTURE.md)、品牌说明及 README 素材
 
 ## Development & Testing / 开发与测试
 
